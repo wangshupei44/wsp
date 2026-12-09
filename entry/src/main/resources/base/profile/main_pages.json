@@ -1,0 +1,11 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ScenePage",
+    "pages/ClueBoardPage",
+    "pages/VerdictPage",
+    "pages/EndingPage",
+    "pages/ArchivePage",
+    "pages/SettingsPage"
+  ]
+}

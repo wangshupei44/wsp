@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "雾隐档案 调查模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "校园线索推理与多结局探索"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "雾隐档案"
+    }
+  ]
+}
