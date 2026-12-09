@@ -1,0 +1,220 @@
+{
+  "caseId": "case_rainy_2006",
+  "title": "雾隐档案：雨夜第七人",
+  "initActions": 24,
+  "scenes": [
+    {
+      "id": "scene_archive",
+      "name": "特藏室 · 第七排书架",
+      "subtitle": "旧图书馆三层，闭馆之后",
+      "entryNodeId": "N02",
+      "hotspots": [
+        {
+          "id": "hs_borrow_card",
+          "nodeId": "N03",
+          "title": "第七排书架",
+          "kind": "clue",
+          "description": "登记簿的夹层里有一张手写卡片",
+          "effect": { "grantClue": "clue_borrow_card" }
+        },
+        {
+          "id": "hs_duty_log",
+          "nodeId": "N04",
+          "title": "值班台记录本",
+          "kind": "clue",
+          "description": "两处笔迹，两次断电",
+          "effect": { "grantClue": "clue_duty_log", "flags": ["dutySuspect"] }
+        },
+        {
+          "id": "hs_vent",
+          "nodeId": "N05",
+          "title": "通风口夹层",
+          "kind": "clue",
+          "description": "卡纸被抽出来过",
+          "requires": { "clues": ["clue_borrow_card"] },
+          "effect": { "grantClue": "clue_ticket", "flags": ["pressOpen"] }
+        },
+        {
+          "id": "dlg_zhou",
+          "nodeId": "N06",
+          "title": "门厅 · 老周",
+          "kind": "dialog",
+          "description": "守了三十年门的人",
+          "effect": { "addTrust": 1 }
+        }
+      ]
+    },
+    {
+      "id": "scene_press",
+      "name": "校报编辑部 · 旧排版间",
+      "subtitle": "油墨味还没散",
+      "requireClues": ["clue_ticket"],
+      "hotspots": [
+        {
+          "id": "hs_draft",
+          "nodeId": "N07",
+          "title": "未刊发稿件",
+          "kind": "clue",
+          "description": "《第七排书架》，结尾被红笔划掉",
+          "effect": { "grantClue": "clue_draft", "flags": ["motiveHint"] }
+        },
+        {
+          "id": "hs_tape",
+          "nodeId": "N08",
+          "title": "档案柜磁带",
+          "kind": "clue",
+          "description": "雨声里有人说了四个字",
+          "requires": { "clues": ["clue_duty_log"] },
+          "effect": { "grantClue": "clue_tape" }
+        }
+      ]
+    },
+    {
+      "id": "scene_tower",
+      "name": "钟楼 · 配电层与天台",
+      "subtitle": "整栋楼最安静的地方",
+      "requireTrust": 1,
+      "altClues": ["clue_ticket"],
+      "hotspots": [
+        {
+          "id": "hs_fuse",
+          "nodeId": "N09",
+          "title": "配电箱",
+          "kind": "clue",
+          "description": "保险丝的断口是剪的",
+          "effect": { "grantClue": "clue_fuse", "flags": ["blackout"] }
+        },
+        {
+          "id": "hs_telescope",
+          "nodeId": "N09",
+          "title": "顶层望远镜",
+          "kind": "clue",
+          "description": "观察登记簿的最后一页",
+          "requires": { "flags": ["blackout"] },
+          "effect": { "grantClue": "clue_telescope" }
+        }
+      ]
+    },
+    {
+      "id": "scene_dock",
+      "name": "澄湖码头 · 泵房",
+      "subtitle": "水声盖过了所有动静",
+      "requireFlags": ["powerCut"],
+      "hotspots": [
+        {
+          "id": "hs_cabinet",
+          "nodeId": "",
+          "title": "铁皮柜",
+          "kind": "action",
+          "description": "锁已经锈死，柜门虚掩",
+          "effect": { "flags": ["dockEvidence"] }
+        },
+        {
+          "id": "hs_verdict",
+          "nodeId": "N12",
+          "title": "最终判断台",
+          "kind": "action",
+          "description": "把结论写进档案",
+          "effect": { "phase": "Verdict" }
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue_borrow_card",
+      "title": "借阅卡夹层",
+      "sceneId": "scene_archive",
+      "tags": ["时间", "人物"],
+      "detail": "《校史资料借阅登记簿》的夹层里有一张手写卡片，写着「6.17 21:40 林」。卡片边角有雨渍。这说明 2006 年 6 月 17 日当晚 21 点 40 分，林砚仍然在馆内，而档案上写的是「当日 19 时离校」。"
+    },
+    {
+      "id": "clue_ticket",
+      "title": "半张长途车票",
+      "sceneId": "scene_archive",
+      "tags": ["物证"],
+      "detail": "通风口夹层里的车票残片，日期是 6 月 18 日，终点站一栏被撕掉，乘客姓名栏也空了。一张 18 日的票，不能证明 17 日夜里他离开过。"
+    },
+    {
+      "id": "clue_duty_log",
+      "title": "值班记录本",
+      "sceneId": "scene_archive",
+      "tags": ["时间", "人物"],
+      "detail": "20:00 一栏写着「二层跳闸，已复位」，21:30 一栏写着「二层有人刷卡」。两行字迹不同，后一行明显更急，笔锋压破了纸。"
+    },
+    {
+      "id": "clue_draft",
+      "title": "未刊发稿件《第七排书架》",
+      "sceneId": "scene_press",
+      "tags": ["动机"],
+      "detail": "打印稿，结尾三段被红笔整段划掉。原稿里写「有人不希望这篇稿子见报」，三个字被反复描过，墨迹透到背面。"
+    },
+    {
+      "id": "clue_tape",
+      "title": "磁带录音",
+      "sceneId": "scene_press",
+      "tags": ["人物"],
+      "detail": "录音带转起来只有雨声，第 47 秒有一句压低的声音「别开灯」，随后是关门声和很长的空白。"
+    },
+    {
+      "id": "clue_fuse",
+      "title": "熔断的保险丝",
+      "sceneId": "scene_tower",
+      "tags": ["物证", "时间"],
+      "detail": "保险丝的断口是齐的，有剪切痕迹，不是过载熔断的球状断口。断电是人为的，而且是有准备的人做的。"
+    },
+    {
+      "id": "clue_telescope",
+      "title": "望远镜与观察登记簿",
+      "sceneId": "scene_tower",
+      "tags": ["地点", "人物"],
+      "detail": "登记簿最后一页写着 21:35，方向一栏是「东南 · 码头」，签名栏是林砚本人。他在 21 点 35 分用望远镜看过码头，五分钟后才在借阅簿上留下那张卡片。"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1",
+      "name": "断电真相",
+      "nodeId": "N10",
+      "requires": ["clue_duty_log", "clue_fuse"],
+      "flag": "powerCut",
+      "hitText": "时间对上了：20 点跳闸，21 点半有人刷卡，而保险丝是被剪断的。还有人配合他，或者有人在替他清场。码头那条路，就是从断电那一刻空出来的。",
+      "missText": "两份材料还不能互相对上：需要一份能说明断电时间，另一份能说明断电原因。"
+    },
+    {
+      "id": "K2",
+      "name": "第七人身份",
+      "nodeId": "N11",
+      "requires": ["clue_borrow_card", "clue_telescope"],
+      "flag": "identity",
+      "hitText": "21 点 35 分在钟楼看码头，21 点 40 分在借阅簿上留字。两支笔、两个位置、同一个人。他没有走，他是在等一个时间点。",
+      "missText": "这两条指向的不是同一个时刻，再找一条能确定他位置和去向的记录。"
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_echo",
+      "name": "回声",
+      "verdict": "leave",
+      "requireFlags": ["identity"],
+      "requireClues": ["clue_tape"],
+      "text": "你选择写下：林砚是自己离开的。\n\n稿件被撤下那天，他在编辑部坐了整晚。三天后他回特藏室，把借阅卡塞进登记簿的夹层，把车票的终点站撕掉，然后在 21 点 40 分写下自己的名字和时刻——不是留给学校，是留给下一个会翻到第七排书架的人。\n\n二十年后寄出匿名信的，是他自己。信里说「下一位整理者」，其实说的是「下一个愿意把最后三段写完的人」。\n\n你在结局页的最后看到一行很小的字：档案编号 2006-06-17，状态改为「已结案」。"
+    },
+    {
+      "id": "ending_sink",
+      "name": "沉湖",
+      "verdict": "accident",
+      "requireFlags": ["powerCut"],
+      "requireClues": ["clue_ticket"],
+      "text": "你选择写下：林砚当晚意外坠湖。\n\n断电是为了让监控制不到二层，车票是为了让第二天查案的人以为他回了老家。铁皮柜里锈住的东西被你撬开——半块校牌，编号那一栏被砂纸磨过，但边角的划痕能对上档案照片。\n\n档案最后写成「雨夜失足，意外落水」。签字的人不是当晚的值班员。\n\n你合上档案，听见湖面有风。这个结论能被接受，但它不是真的。"
+    },
+    {
+      "id": "ending_seal",
+      "name": "封存",
+      "verdict": "abandon",
+      "requireFlags": [],
+      "requireClues": [],
+      "text": "你没有写下结论，或者证据还不够。\n\n档案室主任把卷宗重新捆好，编号没变，封条换了一张新的。他在登记栏里写「待查」，然后把它放回第七排书架的最上层。\n\n雨停之前，这栋楼里没有任何人知道那天晚上发生了什么。\n\n——如果还想改写结论，你需要的不只是一条线索，而是能同时说明时间、位置和他为什么选择消失的那一组。"
+    }
+  ]
+}
